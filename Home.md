@@ -1,1 +1,3 @@
-Welcome to the rimg wiki!
+Some important information can be found at:
+
+[FAQ](joeyvandijk/rimg/wiki/FAQ)
