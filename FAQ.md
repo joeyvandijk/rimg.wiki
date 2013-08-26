@@ -1,6 +1,9 @@
 Some important remarks / questions answered about what this library tries to solve and what I (not) chose to support.
 
-* Why the choice to use DOMContentLoaded?
-** Only then I could traverse the DOM or use a reference to check if I need to adjust that image-reference.
-* How can I change the width of an image?
-** You can use the `style`-attribute, but I advise to use pure CSS (classes) to adjust dimensions in specific situations. 
+* **Why the choice to use DOMContentLoaded?** : Only then I could traverse the DOM or use a reference to check if I need to adjust that image-reference.  
+* **How can I change the width of an image?** : You can use the `style`-attribute, but I advise to use pure CSS (classes) to adjust dimensions in specific situations.   
+* **Why not use data-width or data-height properties?** : Good idea, but it should only be an optional choice and I really don't need it always. Maybe in specific situations, but responsive websites use width as a breakpoint-best-practice and I want to build on top of that. Let me know your use case and maybe I will add an optional feature for it.
+* **Why not implement srcset as default?** : I almost did, but what I dislike is the fact that when I have a lot of content I don't want to define (with every image) all versions of that file. I need filenaming strategy and it is the responsibility of the developer to provide tools to make several versions of that file, while the editor / copywriter only needs to know the identifier/basename of that file (data-src-property).
+* **What is the ***telemetry*** function in your code?** : It is a basic way of figuring out if an image takes long to load. With HEAD-ajax-requests I would be able to know how much bytes are loaded, but that will cost me 1 call per image. On mobile/slow connections that is unacceptable for such a feature. Unless all browsers will show me bytes through javascript at the end of an image load, I will not support bandwidth-detection.  
+I do have it still there to determine if can use the `ms` time (big file or slow connection or both), but it can be deleted in the next iteration.
+* **Why can't I only use it for a single image?** : You already can, just use on that particular image the `data-src` property and implement the simple setup of Rimg. I also support disabling the auto introspection, so you yourself can determine when to switch an image. Useful? Perhaps, but I want to be open to different approaches and use cases.
