@@ -1,3 +1,3 @@
 Some important information can be found at:
 
-[FAQ](FAQ)
+[FAQ](wiki/FAQ)
