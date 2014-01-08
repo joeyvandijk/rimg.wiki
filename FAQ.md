@@ -10,3 +10,4 @@ I do have a separate branch to determine if I can use the `ms` time (big file or
 * **Can I use something different than -small for my filenaming strategy?** : Yes you can, like for example using ```var RimgBreakpoint = '-s 320w 1x, -m 480w 1x, -l 600w 1x, -xl 768 1x, -xxl 1024 1x';
 ...
 <img data-src="image.jpg"/>``` will need the following images ```image-s.jpg, image-m.jpg, image-l.jpg, image-xl.jpg, image-xxl.jpg```. So edit the way you use it, like you want to. Just keep in mind that the ```XXXX``` in ```filenameXXXX.extension``` will be replaced whatever you define in your ```RimgBreakpoint```-variable (JS).
+* **Why change RimgBreakpoint into RimgOptions?** : because I added more features in the API, an object would help out settings these variables as early as possible. Because of the async feature I needed to be sure that all the information is available when executing Rimg. This is why I changed the "String" into an "Object".
